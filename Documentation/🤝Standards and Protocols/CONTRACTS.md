@@ -10,7 +10,7 @@ Each row names the code that keeps the contract. Line numbers are correct for th
 
 ## IFC twin
 
-`IfcWorkSchedule` with Identification `apk.raci/2`, one `IfcTask` for each deliverable, one `IfcActor` for each role, and `IfcRelAssignsToActor` for each letter ([`js/raciIfc.js:50`](../../js/raciIfc.js#L50), [`js/raciIfc.js:89`](../../js/raciIfc.js#L89)). The file name date is fixed at 1970-01-01, so the same input gives the same bytes ([`js/ifc/ifcOut.mjs:27`](../../js/ifc/ifcOut.mjs#L27)).
+`IfcWorkSchedule` with Identification `apk.raci/2`, one `IfcTask` for each deliverable, one `IfcActor` for each role, and `IfcRelAssignsToActor` for each letter ([`js/raciIfc.js:50`](../../js/raciIfc.js#L50), [`js/raciIfc.js:89`](../../js/raciIfc.js#L89)). The STEP header time is fixed at 1970-01-01 and the schedule date is the matrix `createdOn`, so the same input gives the same bytes ([`js/ifc/ifcOut.mjs:27`](../../js/ifc/ifcOut.mjs#L27)).
 
 ## Role words
 
@@ -57,3 +57,22 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 |---|---|
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
 | RACI responsibility matrix | the four letters |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| IFC writer and readers | `IfcOut.over(text, {strip})`, `IfcOut.fresh(opts)`, `referrers`, `containers`, `dateTime`; `strip` removes this editor's earlier projection | [`js/ifc/ifcOut.mjs:43`](../../js/ifc/ifcOut.mjs#L43) [`js/ifc/ifcOut.mjs:57`](../../js/ifc/ifcOut.mjs#L57) |
+| tables | APKTable ids `raci-matrix`, `raci-roles` | [`js/raciApp.js:187`](../../js/raciApp.js#L187) |
+| embedded or standalone | standalone Save writes `.json` and `.ifc`; in the CAD it sends the block | [`js/raciApp.js:77`](../../js/raciApp.js#L77) |
+| `js/ifc/apk-ifc.mjs` | generated from the contracts IFC kit by `tests/fixtures/make_ifc_codec.mjs` | [`js/ifc/apk-ifc.mjs:3`](../../js/ifc/apk-ifc.mjs#L3) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, js/raciModel.js, js/raciIfc.js, js/raciApp.js, js/ifc/ifcOut.mjs.
+
+Not read: index.html, css/theme.css, package.json, tests/*, README.md (js/ifc/apk-ifc.mjs is generated).
+
+Rows above that concern the files that were not read were not re-checked.
